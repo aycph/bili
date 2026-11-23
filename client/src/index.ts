@@ -29,7 +29,7 @@ function render_page(videos: Param[], page: number, scrollCard: boolean = true) 
 
 function render_videos(search_list: Search[]) {
 	const videos = search_list.map(convert).flat()
-		.sort((a, b) => b['created'] - a['created'] || a['aid'] - b['aid'])
+		.sort((a, b) => b['created'] - a['created'] || b['aid'] - a['aid'])
 		.filter(
 			function () {
 				let tmp_bvid: Param['bvid'];
