@@ -5,6 +5,9 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -21,12 +24,15 @@ jobs:
           cache-dependency-path: |
             server/package-lock.json
 
-      - run: npm i -g typescript
-      - run: npm i -C server
-      - run: tsc -p server
-      - run: tsc -p client
+      - name: Build
+        run: |
+          npm i -g typescript
+          npm i -C server
+          tsc -p server
+          tsc -p client
 
-      - run: |
+      - name: Package
+        run: |
           set -euo pipefail
           rm -rf "$APP_NAME" "$APP_NAME.zip"
           mkdir -p "$APP_NAME"
@@ -39,5 +45,4 @@ jobs:
 
       - uses: softprops/action-gh-release@v3
         with:
-          token: ${{ secrets.REPO_ACCESS }}
           files: ${{ env.APP_NAME }}.zip
